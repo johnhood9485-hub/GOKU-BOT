@@ -1,0 +1,12 @@
+# Secrets
+.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# SQLite transient files (keep the main database files)
+*.db-wal
+*.db-shm
+*.sqlite3-wal
+*.sqlite3-shm
