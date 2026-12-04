@@ -1,0 +1,27 @@
+DORAEMON REPAIR CHANGELOG
+
+Applied in this package:
+- Registered the existing developer cog; previously its commands were not loaded by cogs.quomisc.
+- Restricted developer commands to OWNER_ID, DEVS, or users marked is_dev in the database. The previous cog check allowed every user.
+- Reworked command-history SQL to SQLite-compatible datetime and IN queries.
+- Added listservers, leaveserver (with confirmation), and rempremium user|server ID developer commands.
+- Added blacklist alias for bl, qsetup alias for setup, and ssidp prefix alias for the existing didp IDP dashboard.
+- Added report command using ERROR_LOG webhook and contributors command using REPOSITORY URL.
+- Added .env.example and INSTALLATION_DORAEMON.md for the SQLite-based build.
+- Removed local runtime databases and Python bytecode/cache from the distribution. Databases are recreated by the bot/features.
+
+Not included / still requires separate implementation:
+- senddrop as a standalone command. Existing team drop-location and map/drop UI components remain available in scrim workflows.
+- pctl / premiumctl aliases. pmanage is available as an application command.
+- OCR-enabled ssidp automation beyond the existing screenshot-verification and IDP dashboard components.
+
+Validation:
+- All Python files passed compileall.
+- The revised command-history SQL variants were exercised against SQLite in-memory test tables.
+- Discord login, live Discord interactions, webhook delivery, and host-specific runtime tests were not performed.
+
+Before starting:
+1. Copy .env.example to .env.
+2. Add your own Discord bot token and IDs.
+3. Install with: python -m pip install -r requirements.txt
+4. Run: python bot.py

@@ -1,0 +1,29 @@
+DORAEMON TICKET + EMOJI CUSTOMIZATION
+=====================================
+
+1) Restart the bot once after updating. The database bootstrap adds the new ticket settings columns to an existing SQLite database without deleting existing data.
+
+2) Install the supplied PUBG emoji assets in each Discord server (requires Manage Emojis and Stickers permission for the bot):
+   /emojipack install
+   or prefix command: demojipack install (if PREFIX=d)
+
+   Discord controls the number of custom emojis a server can store. The installer skips existing names and reports any files that Discord will not accept because of server limits or permissions.
+
+3) Configure ticket text (requires Manage Server):
+   /ticket customize panel_title:Support Center
+   /ticket customize panel_description:Click below to contact our staff.
+   /ticket customize button_name:Open Support
+   /ticket customize channel_name:help-{number}
+   /ticket customize welcome_title:Welcome to ticket #{number}
+   /ticket customize welcome_message:Hello {user}! Please explain your issue. Staff will be with you soon.
+   /ticket customize close_button_name:Close Request
+
+   Available placeholders: {number}, {user}, {username}, and {channel} (welcome message).
+
+4) Refresh the public panel after editing its title, description, or button label:
+   /ticket setup [channel]
+
+5) View saved settings:
+   /ticket settings
+
+The bot posts a welcome embed in the private ticket channel, mentions the ticket owner and channel, and sends the requester a confirmation embed containing the channel mention. The existing ticket create/close/add/remove, XP, level, and leaderboard features remain available.

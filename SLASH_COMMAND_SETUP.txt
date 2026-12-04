@@ -1,0 +1,42 @@
+DORAEMON slash-command and Premium role setup
+============================================
+
+Configured Admin/support server: 1508743907507179573
+Configured CSV channel: 1563891777264554044
+
+Slash commands explicitly registered in this archive:
+- /ping
+- /premium
+- /pstatus
+
+Important: Most older DORAEMON features are prefix commands (default prefix: d), not
+application commands. Discord only displays commands registered with app_commands or
+hybrid commands. Syncing cannot convert every old prefix command automatically. The
+scrims, tournament, moderation, utility, and other legacy commands still need individual
+conversion to slash/hybrid commands; this archive does not claim that all of them are
+slash-enabled.
+
+Slash setup:
+1. Invite the bot with both `bot` and `applications.commands` scopes.
+2. Ensure DISCORD_TOKEN in .env is your bot token.
+3. Start/restart the bot and inspect console output for global and Admin-server sync counts.
+4. Check the command picker in server 1508743907507179573. Global command updates may take time;
+   guild sync should be faster for the configured server.
+5. Ensure the bot has the required permissions and is not blocked by channel permissions.
+
+Premium role:
+- On startup, the Premium extension looks for a role named `DORAEMON Premium` in the configured
+  Admin server. If missing, it attempts to create it (requires Manage Roles and the bot's highest
+  role above the new role).
+- The role ID is stored in memory for this running process and is re-discovered after restart.
+- Active premium users who are members of the Admin server are given the role during startup
+  reconciliation. Purchase/claim workflows also use the configured Admin server.
+- This does not automatically mark every server as premium. Guild premium status remains separate.
+- The `prefresh` prefix command is restricted to the bot owner and only affects the configured
+  Admin server; it no longer grants premium to every guild.
+
+Security:
+- The webhook URL supplied in chat was removed from this archive's .env. Rotate/regenerate that
+  webhook in Discord because it was exposed in a conversation, then set SHARD_LOG, ERROR_LOG,
+  and PUBLIC_LOG in .env to the new webhook URL only if you want those integrations enabled.
+- Never share .env or bot tokens publicly.

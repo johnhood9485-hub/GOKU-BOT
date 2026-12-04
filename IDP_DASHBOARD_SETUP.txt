@@ -1,0 +1,62 @@
+DORAEMON TIER-WISE IDP DASHBOARD
+================================
+
+COMMAND
+-------
+Use: didp
+Aliases: idpmanager
+Note: `dt` is reserved for tournament creation (`/tourney-create`).
+Slash command: /didp
+Prefix command: didp (use your configured prefix, e.g. ddidp)
+
+IDP commands use separate prefix-command and slash-command registrations.
+They do not use discord.py hybrid command decorators.
+
+The dashboard has six independent sections:
+T1, T1Q, T2, T2Q, T3, Open
+
+SETUP EACH SECTION
+------------------
+1. Run didp and select a section from the dropdown.
+2. Press Configure Channel & Time.
+3. Enter the destination text-channel mention or ID.
+4. Enter the match date/time in Asia/Kolkata (IST), 24-hour format:
+   YYYY-MM-DD HH:MM
+   Example: 2026-11-12 19:30
+5. Optionally enter Last Kick, Match Start and Help Voice Channel ID.
+6. Save. Repeat for each tier. Every tier keeps its own channel and schedule.
+
+RENAME A SECTION
+----------------
+1. Open the dashboard and select the section.
+2. Press Rename Section and enter the display name.
+3. Only staff can use dashboard controls: Manage Server, Manage Channels,
+   the configured IDP Manager role, or scrims-mod.
+4. Renaming changes only the visible section label. Its internal key, saved
+   channel, schedule, and existing match data remain unchanged.
+
+CREATE AN IDP
+-------------
+1. Select the desired tier.
+2. Press Create IDP.
+3. Enter Room ID, Password and Map.
+4. Optionally enter a role mention or role ID to ping.
+5. The IDP embed is posted in that tier's configured channel.
+
+REMINDERS
+---------
+- Set Reminder schedules a reminder in the selected tier's configured channel.
+- Reminder Lead Time changes the lead time for all tier reminders (1-180 minutes).
+- The default lead time is 15 minutes.
+- A reminder is ignored if the section's match time or lead time is changed after scheduling.
+
+PERMISSIONS
+-----------
+To open/use the panel: Manage Server, Manage Channels, scrims-mod, or the configured
+IDP Manager role. Section renaming is restricted to these staff permissions. The bot needs View Channel, Send Messages and Embed Links in each
+configured IDP text channel.
+
+SETTINGS
+--------
+The panel stores its tier configuration in idp_settings.json in the bot working
+folder. Back up this file when moving the bot to another host.

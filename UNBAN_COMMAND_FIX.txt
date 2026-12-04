@@ -1,0 +1,7 @@
+DORAEMON - SCRIMS /unban FIX
+
+The scrims hybrid /unban command now accepts a member mention, numeric Discord user ID, exact server username, or exact server display name.
+
+If a name matches multiple members, use a mention or ID. Name lookup checks the guild member cache. A mention or ID is the most reliable choice.
+
+The separate server-unban command was not changed. Restart the bot after replacing the files.

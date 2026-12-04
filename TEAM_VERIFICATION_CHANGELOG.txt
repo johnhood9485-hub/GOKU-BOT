@@ -1,0 +1,31 @@
+Team Verification flow update
+-----------------------------
+Replaced the old free-text roster submission with the requested multi-step
+Quo-style UI. The rest of cogs/teamverify.py (the /uscrims setup dashboard,
+SQLite setup persistence, setup editor and panel deployment) is retained.
+
+Privacy: email and phone are stored in data/team_verifications.json but omitted
+from public/confirmation-channel logs. Protect that file and restrict host access.
+
+Note: active ephemeral registration sessions are held in memory and expire
+15 minutes after they are created. A bot restart ends unfinished sessions.
+
+2026-11-14 UI + approval update:
+- Replaced free-text player entry with a searchable Discord server-member selector.
+- Team roster now supports 4 to 6 non-bot members.
+- Added captain Full Name, Email, Phone Number and Team Name modal.
+- Added per-player IGN and 8-15 digit UID detail forms, two players per modal.
+- Added persistent admin Approve/Reject controls on confirmation-channel submissions.
+- Approval assigns the configured Verified Role to all roster members and notifies the captain.
+- Rejection records an optional reason and notifies the captain.
+- Pending review buttons and setup-specific public panels are restored after restart.
+- Existing scrims setup and unrelated bot commands are preserved.
+
+
+2026-11-14 editable public verification panel:
+- Added an Edit Panel Text button to the /uscrims setup editor.
+- Admins can customize the public verification panel title and description
+  before clicking Send Panel; the setup editor displays a preview.
+- Added SQLite columns with automatic migration so existing setup records
+  receive defaults and retain their existing channel, role and roster settings.
+- No changes to the player registration, approval/rejection or role workflow.

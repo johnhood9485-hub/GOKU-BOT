@@ -1,0 +1,41 @@
+DORAEMON - /uscrims Ultimate Scrims Manager
+===========================================
+
+WHAT CHANGED
+- Added the guild slash command /uscrims.
+- Replaced the old prefix dashboard command (uscims/quscrims) with /uscrims.
+- Removed the old prefix teamverify/verifyteam posting command. TeamVerifyView and
+  its registration modal remain available when the setup's Send Panel button posts
+  a verification panel.
+- Existing scrim, tournament, IDP, ticket, community, and other cogs are untouched.
+
+HOW TO USE
+1. Restart the bot and wait for the global slash-command sync in the console.
+2. In your Discord server, run /uscrims as a member with Manage Server permission.
+3. Press Create.
+4. Select the verification channel, confirmation channel, and verified role.
+5. Open Configure team options to change Multiple Teams, Fake Users, player limits,
+   IGN/UID requirement, Owner Details, and required Scrim/Tourney IDs.
+6. Press Save to store the configuration, or Send Panel to store it and post the
+   team verification panel in the selected verification channel.
+7. Use Edit Settings, Get Data, Enable/Disable, and Delete from the main dashboard.
+
+DATABASE
+- New database: data/uscrims.db
+- Existing data/team_verifications.json is preserved.
+- Each setup is scoped to its Discord guild and has a numeric database ID.
+
+PERMISSIONS
+- /uscrims requires Manage Server.
+- The bot needs View Channel and Send Messages in the selected channels, Embed Links
+  to post the panel, and Manage Roles if future verification automation assigns roles.
+- The bot's highest role must be above the configured verified role for role assignment.
+
+NOTES
+- Discord limits one message to five component rows. The three entity selectors are
+  on rows 1-3, the combined team-options selector is on row 4, and action buttons are
+  on row 5, matching the compact configuration flow in the reference screenshots.
+- Scrim and Tourney requirements are stored as comma-separated IDs.
+- Global slash-command updates can take time to appear in every server. The bot's
+  startup code syncs the current local command tree globally, which removes stale
+  application commands that are no longer registered locally.

@@ -1,0 +1,27 @@
+DORAEMON Community Suite
+
+Ticket setup (Manage Server):
+  d ticket setup #support [category] [@support-role] [#ticket-logs]
+  /ticket setup
+Then users click the Create Ticket button.
+
+Ticket commands:
+  d ticket                 create a ticket
+  d ticket setup           create/configure the panel
+  d ticket add @member     add a member
+  d ticket remove @member  remove a member (staff)
+  d ticket close           close + optional transcript + delete
+
+Leveling:
+  d level / d rank / d xp
+  d leaderboard / d lb
+  d setlevelrole @Role
+  /level, /leaderboard, /setlevelrole
+
+XP is intentionally lightweight for 512 MB hosting: a 45-second per-user XP cooldown avoids a database write on every message.
+
+Slash command sync (owner only):
+  d sync global  -> publish the current slash command registry and remove stale global commands
+  d sync guild   -> sync the current server
+  d sync clear   -> remove all global application commands; restart then run d sync global
+  /sync           -> same command where the slash command is already registered

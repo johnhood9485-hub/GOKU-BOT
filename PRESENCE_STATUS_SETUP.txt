@@ -1,0 +1,12 @@
+DORAEMON PRESENCE STATUS (.env)
+
+Set BOT_STATUS in bot/.env:
+  BOT_STATUS=online      Green online status
+  BOT_STATUS=idle        Yellow idle status
+  BOT_STATUS=dnd         Red Do Not Disturb status
+  BOT_STATUS=invisible   Appears offline
+
+After changing bot/.env, restart the bot. The configured status is reapplied
+whenever the bot rotates its activity, so it will not revert to Online.
+
+If BOT_STATUS is missing or invalid, the bot defaults to online.

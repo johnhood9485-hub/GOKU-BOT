@@ -1,0 +1,20 @@
+DORAEMON NAMESTYLE FEATURE
+
+Command:
+  /namestyle target:<bot> [name:<display name>]
+
+Interactive controls:
+  Preview / Font / Effect / Colors / Update
+
+Fonts are converted into Unicode text and applied to the selected bot's server nickname.
+Effects use visible Unicode decorations around the nickname. Color 1 is applied using a dedicated solid-color role if the bot has Manage Roles permission.
+
+Discord limitation:
+  Discord does not support true gradient, glow, animated, or per-character nickname effects. It supports Unicode nickname characters and one solid role color. The preview image can show graphical effects, but those exact graphical effects cannot be transferred into a Discord nickname.
+
+Required permissions:
+  Manage Nicknames
+  Manage Roles (optional; required for role color)
+
+Role hierarchy:
+  Move the DORAEMON bot's highest role above the target bot's highest role. Keep the generated DORAEMON NameStyle role below the DORAEMON bot's highest role.

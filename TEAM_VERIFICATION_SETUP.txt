@@ -1,0 +1,31 @@
+DORAEMON Team Verification and Ultimate Scrims
+==============================================
+
+- Run /uscrims to open the Ultimate Scrims setup manager.
+- Create a setup, select its verification and confirmation channels and verified role,
+  configure team rules, then Save or Send Panel.
+- Send Panel posts the persistent public panel with Verify Team, Manage Team,
+  and Manage (Admin Only) buttons.
+- Verify Team opens the Team Verification Details modal (Full Name, Email,
+  Phone Number and Team Name), followed by a native Discord UserSelect for 4-5
+  roster members and an ephemeral Player Details panel.
+- Set Player Details lets the captain choose one roster member and enter that
+  member's optional UID (8-15 digits) and IGN. This is one player per modal so
+  the implementation stays within Discord's five-input modal limit.
+- Add/Remove Player reopens the 4-5 member selector. Submit saves the record,
+  assigns the configured verified role to the captain and selected roster
+  members, and posts a confirmation-channel log. Email and phone are kept in
+  the private JSON data file and are not included in the channel log.
+- Discard cancels the in-memory registration session.
+- Team submissions are stored in data/team_verifications.json. Ultimate Scrims
+  setup configuration remains in data/uscrims.db.
+
+Required bot permissions/intents:
+- Server Members Intent enabled in the Discord Developer Portal and in the bot.
+- Manage Roles permission; the bot's highest role must be above the verified role.
+- View Channel, Send Messages, Embed Links in the verification and confirmation
+  channels.
+
+The setup dashboard command remains /uscrims. Existing unrelated bot cogs and
+commands are unchanged. Keep your own .env file private; it is intentionally not
+included in the distributable ZIP.

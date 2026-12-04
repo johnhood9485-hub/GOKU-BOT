@@ -1,0 +1,40 @@
+DORAEMON - FULL PROJECT (COMMAND + REGISTRATION AUTO-CLOSE FIXES)
+
+This is the complete bot project from the supplied archive, with the four
+corrected Esports/Tournament/Scrims source files included.
+
+IMPORTANT DATA / SECURITY NOTES
+- The real .env file is intentionally NOT included. Copy .env.example to .env
+  and enter your own Discord token. Never share your token.
+- doraemon.db from the supplied project is included as a reference/backup.
+  If you already have a running bot database, BACK IT UP and keep your existing
+  database. Do not overwrite it with the included copy.
+- Do not upload __pycache__, .pyc, doraemon.db-wal, or doraemon.db-shm files.
+
+INSTALL
+1. Stop the running bot.
+2. Back up your complete current bot folder and database.
+3. Upload/extract the contents of this package. Keep the bot/ folder layout.
+4. Keep your existing .env and database; create .env from .env.example only
+   if you do not already have one.
+5. Install dependencies: python3 -m pip install --no-cache-dir -r requirements.txt
+6. Start: python3 bot.py
+7. Check the console for the esports extension load message.
+8. Test dt and dsm with an authorized manager account.
+9. Test tournament and scrims auto-close in a temporary event with a small slot
+   count before using it for a live event.
+
+FIXES INCLUDED
+- Fixed the syntax error in cogs/esports/views/tourney/groups.py that prevented
+  the esports extension and its commands from loading.
+- Corrected scrims full-capacity detection so it closes at zero remaining slots,
+  not one slot early.
+- Ensured tournament accepted registrations are associated with assigned slots
+  even when confirmation messaging is not configured or fails, allowing the
+  full-capacity check to run.
+- Closes scrims immediately when pre-reserved slots already fill the capacity.
+
+VALIDATION
+All Python source files are checked for syntax compilation in this build.
+A live Discord interaction test requires your bot token, server permissions,
+configured channels/roles, and the hosting environment; it is not claimed here.

@@ -1,0 +1,23 @@
+DORAEMON /uscrims email verification
+=====================================
+
+This build implements email-only OTP verification for team registration.
+- The captain enters their email address in the Team Verification Details form.
+- DORAEMON emails a six-digit verification code to that address.
+- The captain enters the code using the Enter Code button.
+- Only after successful verification can the captain continue to player selection.
+- Codes expire after 10 minutes and are limited to five attempts.
+- WhatsApp verification is disabled in the /uscrims setup UI and is not called by this workflow.
+
+SMTP CONFIGURATION REQUIRED
+Add these variables to the hosting environment or bot/.env:
+SMTP_HOST=smtp.example.com
+SMTP_PORT=587
+SMTP_USERNAME=your-smtp-username
+SMTP_PASSWORD=your-smtp-password
+SMTP_FROM=verified-sender@example.com
+SMTP_USE_SSL=false
+SMTP_STARTTLS=true
+
+Use credentials from your email provider. Keep SMTP_PASSWORD private and never post it in Discord.
+The bot cannot send verification codes until valid SMTP credentials and an approved sender are configured.

@@ -1,0 +1,19 @@
+DORAEMON tournament channel auto-creation
+
+Command
+- With prefix d: use `ddt` (alias `dt`) to open the tournament manager.
+- Slash command: `/tourney-create`.
+- The existing `tourney`, `tm`, `t`, and `qt` commands remain available.
+- The command opens the existing tournament manager.
+- Click Create Tournament, then Auto-create Tournament Channels.
+- The bot creates a Tournament Setup category with registration and confirmation channels.
+- Set the required success role, group size, and total slots, then Save.
+
+Requirements
+- The bot needs Manage Channels permission.
+- The bot's role must be high enough to manage channels and permissions.
+- The existing tournament manager still controls registration start/pause and related settings.
+
+Notes
+- Existing tournament commands and database structure are preserved.
+- Auto-created channels are not automatically deleted if the setup wizard is discarded.

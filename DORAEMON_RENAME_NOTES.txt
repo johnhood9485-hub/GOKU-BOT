@@ -1,0 +1,28 @@
+DORAEMON naming migration
+
+Role mappings used consistently by code:
+- scrims-mod -> ❯❯❯❯══『 XT scrims mod •』
+- ultimate-mod -> ❯❯❯❯══『 XT ultimate mod •』
+- tourney-mod -> ❯❯❯❯══『 XT tourney mod •』
+- quotient-tag-ignore -> ❯❯❯❯══『 XT tag ignore •』
+
+On startup, the bot attempts to rename existing legacy roles and channels to their
+canonical DORAEMON names when it has Manage Roles / Manage Channels permissions.
+The bot's highest role must be above roles it renames. Renaming is best-effort;
+Discord permission and role hierarchy restrictions still apply.
+
+Canonical channel mappings:
+- quotient-scrims-logs -> ᯓ⌬〢doraemon-scrims-log
+- quotient-tourney-logs -> ᯓ⌬〢doraemon-scrims-log
+- quotient-ultimate-logs -> ᯓ⌬〢doraemon-ultimate-log
+- tourney-slot-clam-cancel -> ᯓ⌬〢doraemon-tourney-clam-cancel
+- slot-clam-cancel -> ᯓ⌬〢doraemon-slot-clam-cancel
+
+Tournament updates in this build:
+- Admin-selected tournament name is used for the category and generated channel names.
+- Tournament channels can be renamed individually from the editor.
+- Tournament category can be renamed from the editor.
+- Admins can move selected channels into the single Past Tournament category.
+- Tournament records and slot-manager channels are no longer removed automatically on Premium expiry or record deletion.
+- Scrims and Tournament slot sections include admin map/drop-location setup for Erangel, Miramar, and Rondo.
+- The old quomisc package was renamed to doraemon_misc and internal Quo-prefixed helper names were renamed to DORAEMON-prefixed names. Legacy external website URLs are preserved so existing dashboard and Premium links are not broken.

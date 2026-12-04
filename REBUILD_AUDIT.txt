@@ -1,0 +1,28 @@
+DORAEMON IDP / ATTRIBUTEERROR REPAIR AUDIT
+
+Changes in this repair:
+- Kept IDP prefix and slash commands independently registered; no hybrid decorator was added to IDP.
+- Added guild-only checks to prefix didp and idp commands to prevent DM contexts from dereferencing ctx.guild.
+- Fixed an eager-evaluated avatar fallback in IDP: getattr(guild.icon, 'url', bot.user.avatar.url) could raise AttributeError when bot.user.avatar is None. It now uses bot.user.display_avatar.url only when the server has no icon.
+- Fixed the same unsafe avatar fallback in tournament and scrim embeds.
+- Rechecked staff authorization when the Rename Section modal is submitted.
+- Limited dynamically generated Discord modal titles to Discord's 45-character maximum.
+- Added a clear response if the Reminders cog is unavailable instead of dereferencing None.create_timer.
+- Kept full traceback logging in the command error handler so any remaining AttributeError can be identified from the hosting console.
+
+IMPORTANT COMMAND-NAME FINDING:
+- Neither supplied archive contains 'dstickey' or 'dqstickey' anywhere.
+- The archive contains 'qstickey' in cogs/premium/__init__.py; that is an owner-only Premium activation command, not a sticky-text command.
+- I did not rename qstickey to dstickey or alias the two, because that would incorrectly turn a sticky-text command into a Premium activator.
+- The original dstickey sticky-text implementation cannot be faithfully restored from these supplied ZIP contents. Keep a backup of the current project and provide the older ZIP/file containing dstickey to restore its exact original behavior.
+
+Validation performed:
+- Python AST syntax parse across all .py files.
+- ZIP archive integrity test.
+- No live Discord server/database test was possible in this environment.
+
+
+FOLLOW-UP PATCH (2026-11-11):
+- Fixed cogs/events/interaction.py: its app-command error handler previously contained a '# rest later' placeholder and did not acknowledge failures. It now logs the full root traceback and sends an ephemeral response/follow-up where possible.
+- Changed /didp to defer immediately before constructing the dashboard, then send the panel through a waited follow-up. This prevents ordinary dashboard construction latency from causing an interaction timeout.
+- The prefix ddidp AttributeError is not safely attributable to a specific line from the Discord screenshot alone. The prefix error listener already prints the full traceback in the Quaxly console; that traceback is required to identify its exact source rather than guess.
